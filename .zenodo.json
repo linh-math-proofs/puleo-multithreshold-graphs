@@ -1,0 +1,19 @@
+{
+  "title": "On Three Open Questions on Multithreshold Graphs (with Lean 4 Formalizations)",
+  "upload_type": "software",
+  "description": "Self-contained mathematical proofs and Lean 4.35.0 (Mathlib) formalizations resolving Open Questions 2, 3, and 4 of Gregory J. Puleo, 'Some results on multithreshold graphs', Graphs and Combinatorics 36(3) (2020), 913-919 (arXiv:1905.00099).",
+  "creators": [
+    {
+      "name": "Le, Linh V. H."
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "multithreshold graphs",
+    "threshold dimension",
+    "threshold graphs",
+    "graph representations",
+    "Lean 4",
+    "formalized mathematics"
+  ]
+}

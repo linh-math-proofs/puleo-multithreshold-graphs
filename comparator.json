@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PuleoMultithreshold.thresholdNumber_spec",
+    "PuleoMultithreshold.thresholdDim_spec",
+    "PuleoMultithreshold.classCt_ne_of_ne",
+    "PuleoMultithreshold.puleo_open_question_3_false",
+    "PuleoMultithreshold.puleo_open_question_2_true",
+    "PuleoMultithreshold.puleo_open_question_4_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

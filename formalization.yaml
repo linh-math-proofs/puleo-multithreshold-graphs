@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from
+    Section 4 of Gregory J. Puleo, "Some results on multithreshold graphs", Graphs and Combinatorics
+    36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite simple
+    (-1, 1, t)-threshold graphs, we prove that C_t ≠ C_{t'} for all distinct real numbers t, t' > 1
+    (answering Open Question 3 negatively) and hence that there are uncountably many distinct classes
+    C_t (answering Open Question 2 affirmatively). For Open Question 4, letting G_m be the 2m²-vertex
+    bipartite dominance graph on [m]² ⊔ [m]², we prove that the Cozzens–Leibowitz threshold dimension
+    satisfies t(G_mᶜ) = 2 while the multithreshold number Θ(G_m) grows without bound as m → ∞
+    (answering Open Question 4 negatively). Two accompanying calibration theorems verify that the
+    infima defining Θ(G) and t(H) are attained on every finite simple graph on Fin n.
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C62", "05C75"]
+
+sources:
+  - title: "On Three Open Questions on Multithreshold Graphs"
+    authors:
+      - "Linh V. H. Le"
+    id: "doi:10.5281/zenodo.24638182"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.24638182"
+    relationship: "other"
+    note: >-
+      First presentation of the resolutions of Open Questions 2, 3, and 4 of Puleo (2020), developed
+      together with this Lean 4 formalization; the accompanying mathematical note is included in
+      NOTE.pdf and NOTE.tex at the repository root.
+    license: "Apache-2.0"
+  - title: "Some results on multithreshold graphs"
+    authors:
+      - "Gregory J. Puleo"
+    id: "doi:10.1007/s00373-020-02168-7"
+    type: "paper"
+    location: "https://arxiv.org/abs/1905.00099"
+    relationship: "background"
+    note: >-
+      Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Introduces the (-1, 1, t)
+      classes C_t, proves countably infinite distinctness, and poses Open Questions 2, 3, and 4 in
+      Section 4.
+    license: "unknown"
+    author_endorsement: "no-response"
+  - title: "Multithreshold graphs"
+    authors:
+      - "Robert E. Jamison"
+      - "Alan P. Sprague"
+    id: "doi:10.1002/jgt.22546"
+    type: "paper"
+    location: "https://doi.org/10.1002/jgt.22546"
+    relationship: "background"
+    note: >-
+      J. Graph Theory 94(4) (2020), 518–530. Defines (θ₁, ..., θₖ)-threshold graphs, k-threshold
+      graphs, and the threshold number Θ(G).
+    license: "unknown"
+  - title: "Threshold dimension of graphs"
+    authors:
+      - "Margaret B. Cozzens"
+      - "Rochelle Leibowitz"
+    id: "doi:10.1137/0605047"
+    type: "paper"
+    location: "https://doi.org/10.1137/0605047"
+    relationship: "background"
+    note: >-
+      SIAM J. Algebraic Discrete Methods 5(4) (1984), 579–595. Defines the threshold dimension t(H)
+      as the minimum size of an edge cover of H by classical threshold graphs.
+    license: "unknown"
+  - title: "Aggregation of inequalities in integer programming"
+    authors:
+      - "Václav Chvátal"
+      - "Peter L. Hammer"
+    id: "doi:10.1016/S0167-5060(08)70731-3"
+    type: "paper"
+    location: "https://doi.org/10.1016/S0167-5060(08)70731-3"
+    relationship: "background"
+    note: >-
+      Ann. Discrete Math. 1 (1977), 145–162. Foundational characterization of classical 1-threshold
+      graphs.
+    license: "unknown"
+  - title: "On k-threshold graphs and related classes"
+    authors:
+      - "Angelo Monti"
+      - "Blerina Sinaimeri"
+    id: "doi:10.1007/s00236-025-00481-z"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00236-025-00481-z"
+    relationship: "background"
+    note: >-
+      Acta Informatica 62 (2025). Recent structural results on k-threshold graph classes and
+      threshold numbers.
+    license: "unknown"
+    author_endorsement: "no-response"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete, sorry-free Lean 4 proofs over Mathlib alone (axioms propext, Classical.choice, and
+    Quot.sound) of all six statements in Challenge.lean: well-definedness of thresholdNumber and
+    thresholdDim on finite simple graphs, pairwise distinctness C_t ≠ C_{t'} for all distinct
+    t, t' > 1, negative resolution of Open Question 3, affirmative resolution of Open Question 2,
+    and negative resolution of Open Question 4. Open Question 1 of Puleo (2020) is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: >-
+        AI-assisted mathematical proof search, LP/SMT witness verification, and Lean 4.35.0
+        formalization against Mathlib under human direction and review.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation and GitHub-hosted Linux runners"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Mathematical proof search and Lean 4 formalization were carried out with AI assistance under
+    human direction and review, and mechanically verified with lake build, leanchecker, and
+    Comparator + NanoDa.
+
+fidelity:
+  divergences: >-
+    Every graph in Jamison–Sprague (2020) and Puleo (2020) is a finite simple undirected graph;
+    following standard practice in Mathlib, finite simple graphs are represented up to isomorphism on
+    Fin n via FinGraph = Σ n : ℕ, SimpleGraph (Fin n), since both multithreshold representability and
+    threshold dimension are isomorphism-invariant. The invariants thresholdNumber and thresholdDim
+    are defined via Nat.sInf; the compared calibration theorems thresholdNumber_spec and
+    thresholdDim_spec verify that the underlying sets are nonempty for every G : SimpleGraph (Fin n),
+    so Nat.sInf never evaluates on the empty set.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: >-
+    Challenge.lean definitions and statements audited directly against Section 1 and Section 4 of
+    Puleo (2020), accompanied by the calibration theorems thresholdNumber_spec and thresholdDim_spec
+    plus the equivalence theorems in PuleoMultithreshold/BoundednessOQ4.lean and
+    PuleoMultithreshold/ClassesCt.lean. Teeradej Kittipassorn (Chulalongkorn University) confirmed by
+    private correspondence (November 2026) that he was unaware of prior solutions to Open Questions
+    2, 3, and 4; no priority or endorsement is claimed from that correspondence.
+
+alignment:
+  namespace: "PuleoMultithreshold"
+  statements:
+    - source: "Section 1 calibration: every finite simple graph has a k-threshold representation achieving Θ(G)"
+      lean: "PuleoMultithreshold.thresholdNumber_spec"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in PuleoMultithreshold/BoundednessOQ4.lean via powers-of-3 vertex ranks."
+    - source: "Section 1 calibration: every finite simple graph has a threshold cover achieving t(H)"
+      lean: "PuleoMultithreshold.thresholdDim_spec"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in PuleoMultithreshold/BoundednessOQ4.lean via single-edge threshold graphs."
+    - source: "Theorem I.1 (strong form of Open Questions 2 & 3): C_t ≠ C_{t'} for all 1 < t, 1 < t' with t ≠ t'"
+      lean: "PuleoMultithreshold.classCt_ne_of_ne"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean from PuleoMultithreshold.ClassesCt.injOn_classCt_of_sep_below_three,
+        ClassesCt.sep_below_three, and ClassesCt.isMinusOneOneTThreshold_iff_multithreshold.
+    - source: "Puleo (2020), Section 4, Open Question 3 (resolved negatively)"
+      lean: "PuleoMultithreshold.puleo_open_question_3_false"
+      module: "Challenge"
+      status: "proved"
+      note: "Immediate corollary of classCt_ne_of_ne."
+    - source: "Puleo (2020), Section 4, Open Question 2 (resolved affirmatively)"
+      lean: "PuleoMultithreshold.puleo_open_question_2_true"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved from injectivity of t ↦ C_t on the uncountable ray (1, ∞)."
+    - source: "Puleo (2020), Section 4, Open Question 4 (resolved negatively)"
+      lean: "PuleoMultithreshold.puleo_open_question_4_false"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in PuleoMultithreshold/BoundednessOQ4.lean using the 2m²-vertex bipartite dominance
+        graph G_m = T₁ ⊓ T₂ with t(G_mᶜ) = 2 and quadratic-sum path charging bound on Θ(G_m).
+
+acknowledgements: >-
+  Open Questions 2, 3, and 4 were posed by Gregory J. Puleo (2020). Built on Lean 4 and Mathlib, and
+  verified with leanprover/comparator, lean4export, and NanoDa.
