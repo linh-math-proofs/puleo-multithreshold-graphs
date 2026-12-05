@@ -33,9 +33,9 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24638182"
     relationship: "other"
     note: >-
-      First presentation of the resolutions of Open Questions 2, 3, and 4 of Puleo (2020), developed
-      together with this Lean 4 formalization; the accompanying mathematical note is included in
-      NOTE.pdf and NOTE.tex at the repository root.
+      Mathematical writeup of the resolutions of Open Questions 2, 3, and 4 of Puleo (2020),
+      developed together with this Lean 4 formalization; included as NOTE.pdf and NOTE.tex at the
+      repository root.
     license: "Apache-2.0"
   - title: "Some results on multithreshold graphs"
     authors:
@@ -155,9 +155,7 @@ review:
     Challenge.lean definitions and statements audited directly against Section 1 and Section 4 of
     Puleo (2020), accompanied by the calibration theorems thresholdNumber_spec and thresholdDim_spec
     plus the equivalence theorems in PuleoMultithreshold/BoundednessOQ4.lean and
-    PuleoMultithreshold/ClassesCt.lean. Teeradej Kittipassorn (Chulalongkorn University) confirmed by
-    private correspondence (November 2026) that he was unaware of prior solutions to Open Questions
-    2, 3, and 4; no priority or endorsement is claimed from that correspondence.
+    PuleoMultithreshold/ClassesCt.lean.
 
 alignment:
   namespace: "PuleoMultithreshold"

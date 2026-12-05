@@ -1,82 +1,389 @@
-\documentclass[11pt,reqno]{amsart}
-\usepackage[margin=0.95in]{geometry}
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amssymb,mathtools,microtype,enumitem}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
 \hypersetup{
   pdftitle={On Three Open Questions of Puleo on Multithreshold Graphs},
   pdfauthor={Linh V. H. Le}
 }
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\ind}{\mathbf{1}}
 
 \title[On Three Open Questions of Puleo on Multithreshold Graphs]{On Three Open Questions of Puleo on Multithreshold Graphs}
 \author{Linh V. H. Le}
 \email{vhlinhle@gmail.com}
+\date{December 2026}
 \subjclass[2020]{05C62, 05C75}
 
 \begin{document}
 
 \begin{abstract}
-We resolve Open Questions~2, 3, and~4 from Section~4 of Puleo (\emph{Graphs and Combinatorics} 36(3), 2020, 913--919). First, the $(-1,1,t)$-threshold graph classes $C_t$ ($t > 1$) satisfy $C_t \ne C_{t'}$ whenever $1 < t < t'$, yielding $2^{\aleph_0}$ distinct classes (answering Open Question~3 negatively and Open Question~2 affirmatively); second, the $2m^2$-vertex bipartite dominance graph $G_m$ satisfies $t(\overline{G_m}) = 2$ and $\Theta(G_m) \ge (m+1)/2$, so $\Theta(G)$ is unbounded when $t(\overline{G}) = 2$ (answering Open Question~4 negatively).
+In \emph{Graphs and Combinatorics} 36(3) (2020), 913--919 (\texttt{arXiv:1905.00099}), Puleo asked whether there are uncountably many distinct $(-1,1,t)$-threshold graph classes $C_t$ for $t > 1$ (Open Question~2), whether any distinct $t, t' > 1$ satisfy $C_t = C_{t'}$ (Open Question~3), and whether the threshold number $\Theta(G)$ is bounded on graphs $G$ with $t(\ol{G}) = 2$ (Open Question~4). We prove that $C_t \neq C_{t'}$ for all $1 < t < t'$---answering Open Question~3 negatively and Open Question~2 affirmatively with $2^{\aleph_0}$ distinct classes---and show that the $2m^2$-vertex bipartite dominance graph $G_m$ ($m \ge 2$) satisfies $t(\ol{G_m}) = 2$ and $(m+1)/2 \le \Theta(G_m) \le 2m$, answering Open Question~4 negatively and showing that $\Theta(H)$ is likewise unbounded on $\{H : t(H) = 2\}$.
 \end{abstract}
 
 \maketitle
 
-All graphs are finite and simple. Given thresholds $\theta_1 < \cdots < \theta_k$ in $\mathbb{R}$, a graph $G=(V,E)$ is \emph{$(\theta_1,\dots,\theta_k)$-threshold}~\cite{Puleo20} if there exist ranks $r \colon V \to \mathbb{R}$ such that for distinct $u,v \in V$, $uv \in E$ iff $|\{i \in [k] : \theta_i \le r(u)+r(v)\}|$ is odd; $G$ is \emph{$k$-threshold} if some $\theta_1 < \cdots < \theta_k$ represent $G$, and $C_t$ ($t > 1$) is the class of $(-1,1,t)$-threshold graphs ($uv \in E \iff r(u)+r(v) \in [-1,1) \cup [t,\infty)$). The \emph{threshold number} $\Theta(G)$ is the least $k$ for which $G$ is $k$-threshold, and the \emph{threshold dimension} $t(G)$ is the least $m$ for which $G$ is an edge union of $m$ classical ($1$-)threshold graphs on $V$~\cite{LeanRepo}.
+\section{Definitions and main results}
 
-\section{Pairwise Distinctness of the Classes $C_t$}
+All graphs $G = (V(G), E(G))$ in this note are finite, simple, and undirected. Write $\ol{G}$ for the complement of $G$ on $V(G)$, and $[n] := \{1, \dots, n\}$.
+
+Given real numbers $\theta_1 < \theta_2 < \cdots < \theta_k$ ($k \ge 0$), a graph $G = (V, E)$ is \emph{$(\theta_1, \dots, \theta_k)$-threshold} (Jamison and Sprague~\cite{JS20}; Puleo~\cite[Section~1]{Puleo20}) if there exists a \emph{rank} function $r \colon V \to \mathbb{R}$ such that for all distinct $u, v \in V$,
+\[
+uv \in E \iff \bigl|\{i \in [k] : \theta_i \le r(u) + r(v)\}\bigr| \text{ is odd.}
+\]
+Such an $r$ is called a \emph{$(\theta_1, \dots, \theta_k)$-representation} of $G$, and $G$ is \emph{$k$-threshold} if it is $(\theta_1, \dots, \theta_k)$-threshold for some $\theta_1 < \cdots < \theta_k$. In particular, $G$ is $0$-threshold if and only if $E = \emptyset$, and $G$ is $1$-threshold (a classical \emph{threshold graph}) if and only if there exist $\theta_1 \in \mathbb{R}$ and $r \colon V \to \mathbb{R}$ such that $uv \in E \iff r(u) + r(v) \ge \theta_1$ for all distinct $u, v \in V$.
+
+Every finite graph $G$ is $k$-threshold for some $k \ge 0$~\cite[Theorem~2.2]{JS20}: explicitly, if $V = \{0, \dots, n-1\}$, assigning $r(v) = 3^v$ makes the sums $3^u + 3^v$ ($0 \le u < v < n$) pairwise distinct integers (if $u < v$, $u' < v'$, and $3^u + 3^v = 3^{u'} + 3^{v'}$, then $v < v'$ fails since $3^u + 3^v < 2 \cdot 3^v < 3^{v'}$, and $v' < v$ fails symmetrically, so $v = v'$ and $u = u'$), and placing thresholds $m - \frac14, m + \frac14$ around each $m \in \{3^u + 3^v : uv \in E\}$ represents $G$ with $2|E|$ thresholds. Thus the \emph{threshold number}
+\[
+\Theta(G) := \min\{k \ge 0 : G \text{ is } k\text{-threshold}\}
+\]
+is well-defined. Following Cozzens and Leibowitz~\cite{CL84} and Puleo~\cite[Section~1]{Puleo20}, the \emph{threshold dimension} $t(H)$ of a graph $H = (V, E)$ is the minimum integer $m \ge 0$ for which there exist $1$-threshold graphs $T_1, \dots, T_m$ on $V$ with $E = \bigcup_{i=1}^m E(T_i)$ (with $t(H) = 0 \iff E = \emptyset$). Since for each edge $e = uv$ the single-edge graph $(V, \{uv\})$ is $1$-threshold via $\theta_1 = 2$, $r(u) = r(v) = 1$, and $r(x) = 0$ for $x \in V \setminus \{u, v\}$, we have $t(H) \le |E|$, so $t(H)$ is well-defined.
+
+For real $t > 1$, let $C_t$ be the class of finite $(-1, 1, t)$-threshold graphs~\cite[Sections~2 and~4]{Puleo20}. Because $-1 < 1 < t$ partitions $\mathbb{R}$ into $(-\infty, -1)$, $[-1, 1)$, $[1, t)$, and $[t, \infty)$, on which $|\{i \in \{1, 2, 3\} : \theta_i \le w\}|$ for $(\theta_1, \theta_2, \theta_3) = (-1, 1, t)$ equals $0, 1, 2, 3$, respectively, a map $r \colon V \to \mathbb{R}$ is a $(-1, 1, t)$-representation of $G = (V, E)$ if and only if for all distinct $u, v \in V$,
+\[
+uv \in E \iff r(u) + r(v) \in [-1, 1) \cup [t, \infty).
+\]
+Membership in $C_t$, $\Theta(G)$, and $t(G)$ are invariant under graph isomorphism. Section~4 of~\cite{Puleo20} poses Open Questions~2, 3, and~4, which we resolve as follows.
 
 \begin{theorem}\label{thm:ct}
-For all $1 < t < t'$, $C_t \ne C_{t'}$; hence there are $2^{\aleph_0}$ distinct classes $C_t$ ($t > 1$).
+For all real numbers $1 < t < t'$, we have $C_t \neq C_{t'}$. Consequently, no two distinct real numbers $t, t' > 1$ satisfy $C_t = C_{t'}$ \textup{(}answering Open Question~3 negatively\textup{)}, and the family $\{C_t : t > 1\}$ has cardinality $2^{\aleph_0}$ \textup{(}answering Open Question~2 affirmatively\textup{)}.
 \end{theorem}
-
-\begin{proof}
-For $s > 1$, shifting any $(-1,1,s)$-representation $r$ of $G$ by $\delta/4$, where $\delta = \min(\{1\} \cup \{\theta - (r(u)+r(v)) > 0 : \theta \in \{-1,1,s\},\, u \ne v\})$, gives a \emph{strict} representation placing edges in $R \cup Y := (-1,1) \cup (s,\infty)$ and non-edges in $L \cup M := (-\infty,-1) \cup (1,s)$. Thus edge sums exceed $-1$ (in $R$ if $\le s$, in $Y$ if $\ge 1$) and non-edge sums are $<s$ (in $M$ if $\ge -1$, in $L$ if $\le 1$). For the involution $\tau(s) = \frac{s+3}{s-1}$ on $(1,\infty)$, $r'(v) = \frac{s+1-4r(v)}{2(s-1)}$ maps $r(u)+r(v) \mapsto \frac{s+1-2(r(u)+r(v))}{s-1}$, swapping $(R,Y) \leftrightarrow (M,L)$, so $G \in C_s \iff \overline{G} \in C_{\tau(s)}$.
-
-By~\cite[Lemma~1]{Puleo20}, $3K_2 \in C_s$ for $s > 3$. Conversely, if $r$ strictly represents $3K_2$ at $s > 1$, order its three edges with endpoint ranks $A_i \le B_i$ so $B_0 \le B_1 \le B_2$. Since $2B_i \ge A_i+B_i > -1$, each $B_i > -\frac12$, so cross non-edges give $B_0+B_1 > 1$ and $B_1+B_2 < s$. Then $A_1+B_1 \le B_1+B_2 < s$ forces $A_1+B_1 \in R$, whence $A_1+B_0 \le A_1+B_1 < 1 \Rightarrow A_1+B_0 < -1$ and $A_1+B_2 \ge A_1+B_1 > -1 \Rightarrow A_1+B_2 > 1$, giving $s > B_1+B_2 = (B_0+B_1)-(A_1+B_0)+(A_1+B_2) > 3$. Thus $3K_2 \in C_s \iff s > 3$ and $\overline{3K_2} \in C_s \iff 1 < s < 3$; this separates $t < 3 \le t'$ and $t = 3 < t'$, while $\tau$ reduces $3 < t < t'$ to $1 < \tau(t') < \tau(t) < 3$.
-
-Assume $1 < t < t' < 3$. Fix integers $Q \ge 4$ and $1 \le k \le Q-2$, set $m = k+Q$ and $c = 1 + \frac{2k}{Q} \in (1,3)$, and put $z_j = -2Qj$ ($0 \le j < k$) and $z_j = -2Qk + 2k(j-k)$ ($k \le j < m$), so $z_{(j+1)\bmod m} = z_j - 2Q$ for $j < k$ and $z_j + 2k$ for $j \ge k$. Let $H_{k,Q}$ have $9m$ vertices $\{u_j, \alpha_{j,0..3}, \beta_{j,0..3} : j \in \mathbb{Z}_m\}$ with $Z(u_j)=z_j$,
-\[
-\begin{aligned}
-Z(\alpha_{j,0..3}) &= (z_j-2Q,\, z_j-2Q+1,\, z_j+2k-1,\, z_j+2Q-1), \\
-Z(\beta_{j,0..3}) &= (-z_j,\, -z_j-1,\, -z_j-2Q,\, -z_j-2Q+1),
-\end{aligned}
-\]
-and edges $xy \iff Y(x)+Y(y) \in (-1,1) \cup (c,\infty)$ ($x \ne y$), where $Y(v) = \frac12 + \frac{Z(v)}{Q}$. Since $Q(Y(x)+Y(y)) \in \mathbb{Z}$, edges satisfy $|Y(x)+Y(y)| \le \frac{Q-1}{Q}$ or $Y(x)+Y(y) \ge c + \frac1Q$, and non-edges satisfy $\le -1$ or $\in [1,c]$. Thus for $s \in \bigl(c, \frac{cQ+1}{Q-1}\bigr)$, picking $\mu \in \bigl(\max(1, \frac{s}{c+1/Q}),\, \min(\frac{Q}{Q-1}, \frac{s}{c})\bigr)$ and $r(v) = \mu Y(v)$ puts $H_{k,Q} \in C_s$.
-
-Conversely, let $r$ strictly represent $H_{k,Q}$ at $s \in (1,3)$. For $j \in \mathbb{Z}_m$, put $a_0 = u_j$, $a_1 = u_{(j+1)\bmod m}$ if $j < k$ else $\alpha_{j,0}$, $(a_2,a_3,a_4)=(\alpha_{j,1..3})$, and $(b_0,b_1,b_2,b_3)=(\beta_{j,0..3})$ with $v_j := b_0$. Since $z_j$ cancels in $Z(a_p)+Z(b_q)$ and $2 \le 2k \le 2Q-4$, the cross-adjacency matrix $P$ on $\{a_0,\dots,a_4\} \times \{b_0,\dots,b_3\}$ has rows $0101, 0000, 1000, 0011, 1110$. Set $S_{pq} = r(a_p)+r(b_q)$. Swapping $a_0 \leftrightarrow a_3$ and $b_1 \leftrightarrow b_2$ preserves $P$, so assume $b_1 \le b_2$:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
-\item \emph{$b_1 \le b_2 \le b_3$:} $S_{01} \le S_{02} < s \Rightarrow S_{01} \in R,\, S_{02} \in M \Rightarrow S_{03} \in Y$, so $S_{23},S_{43}<s$ gives $a_2,a_4 < a_0$ and $S_{20} \in R,\, S_{00} \in M,\, S_{42} \in R$. From $b_1 < b_0$ we get $S_{21} \in L$, hence $a_2 < a_4$ ($S_{41}>-1$), $S_{22} \in L$, and $S_{23}=S_{20}+S_{03}-S_{00}>-1 \Rightarrow S_{23} \in M$, so $b_3-b_2 > 2$; yet $b_2 < b_0$ ($S_{22}<S_{20}$) gives $S_{32} \in R,\, S_{31} \in L$ and $S_{33}=S_{31}+S_{43}-S_{41}<s \Rightarrow S_{33} \in R$, giving $b_3-b_2 < 2$, impossible.
-\item \emph{$b_1 \le b_3 \le b_2$:} $S_{03} \in R,\, S_{02} \in M$ and $S_{41} \in R,\, S_{43} \in M \Rightarrow S_{42} \in Y$, so $a_1,a_2 < a_4$, giving $S_{11},S_{21} \in L$ and $S_{13}=S_{11}+S_{03}-S_{01}<1 \Rightarrow S_{13} \in L$. Next, $S_{00}=S_{20}+S_{01}-S_{21}>-1 \Rightarrow S_{00} \in M$, so $b_0 > b_3$ and $S_{30}>S_{33}>-1 \Rightarrow S_{30} \in M,\, S_{33} \in R,\, S_{31} \in L$. Then $S_{32}=S_{31}+S_{02}-S_{01}<s \Rightarrow S_{32} \in R$, giving $b_2-b_3 < 2$, $S_{12}=S_{13}+(b_2-b_3)<1 \Rightarrow S_{12} \in L$, and ($s<3$) $S_{10}=S_{12}+S_{00}-S_{02}<s-2<1 \Rightarrow S_{10} \in L$.
-\item \emph{$b_3 \le b_1 \le b_2$:} $S_{01} \in R,\, S_{02} \in M$ and $S_{33} \in R,\, S_{31} \in M \Rightarrow S_{32} \in Y$, so $a_1,a_2 < a_3$, giving $S_{13},S_{23} \in L$ and $S_{11}=S_{13}+S_{01}-S_{03}<1 \Rightarrow S_{11} \in L$. From $b_0-b_3=S_{20}-S_{23}>0$, both $S_{00},S_{30} \in M$, and ($s<3$) $S_{10}=S_{11}+S_{30}-S_{31}<s-2<1 \Rightarrow S_{10} \in L$.
-\end{itemize}
-Thus $r(u_j)+r(v_j) > 1$ for all $j$, $r(v_j)+r(u_{(j+1)\bmod m}) < -1$ for $j < k$, and for $j \ge k$ the non-edge $v_j u_{(j+1)\bmod m}$ ($Z$-sum $2k$) has sum $<s$. Summing $r(u_j)-r(u_{(j+1)\bmod m})$ over $j \in \mathbb{Z}_m$ gives $0 > 2k + Q(1-s)$, so $s > c$. Taking $Q > 6/\min(t'-t, t-1, 3-t')$ and $k = \lceil (t'-1)Q/2 \rceil - 1$ yields $1 \le k \le Q-2$ and $t < c < t' < \frac{cQ+1}{Q-1}$, whence $H_{k,Q} \in C_{t'} \setminus C_t$.
-\end{proof}
-
-\section{Unboundedness of $\Theta(G)$ When $t(\overline{G}) = 2$}
 
 \begin{theorem}\label{thm:oq4}
-For $m \ge 2$, let $G_m$ be the $2m^2$-vertex bipartite graph with independent parts $A = \{a_{i,j} : i,j \in [m]\}$ and $B = \{b_{p,q} : p,q \in [m]\}$ and cross-edges $a_{i,j}b_{p,q} \in E(G_m) \iff (p \ge i \text{ and } q \ge j)$. Then $t(\overline{G_m}) = 2$ and $\Theta(G_m) \ge (m+1)/2$.
+For each integer $m \ge 1$, let $G_m$ be the $2m^2$-vertex bipartite graph with disjoint independent parts $A = \{a_{i,j} : i, j \in [m]\}$ and $B = \{b_{p,q} : p, q \in [m]\}$ and cross-edges
+\[
+a_{i,j}b_{p,q} \in E(G_m) \iff (p \ge i \text{ and } q \ge j).
+\]
+Then $(m + 1)/2 \le \Theta(G_m) \le 2m$ for all $m \ge 1$, and $t(\ol{G_m}) = 2$ for all $m \ge 2$. In particular, $\Theta(G)$ is unbounded on $\{G : t(\ol{G}) = 2\}$ \textup{(}answering Open Question~4 negatively\textup{)}.
 \end{theorem}
 
-\begin{proof}
-With threshold $\theta_1 = 0$, the $1$-threshold graph $T_1$ defined by $w(a_{i,j})=-i$ and $w(b_{p,q})=p$ makes $B$ a clique, $A$ independent, and has cross-edges $p \ge i$; likewise $T_2$ with $w(a_{i,j})=m+1-j$ and $w(b_{p,q})=q-m-1$ makes $A$ a clique, $B$ independent, and has cross-edges $q \ge j$. Thus $G_m = T_1 \cap T_2$, so $\overline{G_m} = \overline{T_1} \cup \overline{T_2}$ and $t(\overline{G_m}) \le 2$. Since $\{a_{1,2}, b_{1,2}, a_{2,1}, b_{2,1}\}$ induces $2K_2$ in $G_m$, $\overline{G_m}$ contains an induced $C_4$ and is not $1$-threshold, giving $t(\overline{G_m}) = 2$.
+\begin{corollary}\label{cor:oq5}
+For every integer $m \ge 2$, the graph $H_m := \ol{G_m}$ satisfies $t(H_m) = 2$ and $\Theta(H_m) \ge \Theta(G_m) - 1 \ge (m - 1)/2$. Hence $\Theta(H)$ is also unbounded on $\{H : t(H) = 2\}$.
+\end{corollary}
 
-Now let $r$ and $\theta_1 < \cdots < \theta_k$ represent $G_m$, and list $B$ as $\tau_1, \dots, \tau_{m^2}$ with $r(\tau_1) \le \cdots \le r(\tau_{m^2})$. For each $a \in A$, $c_s(a) := |\{i \in [k] : \theta_i \le r(a)+r(\tau_s)\}|$ satisfies $0 \le c_1(a) \le \cdots \le c_{m^2}(a) \le k$, and $a\tau_s \in E(G_m)$ iff $c_s(a)$ is odd; hence $[a\tau_s \in E(G_m)]$ changes at most $k$ times along $1 \le s < m^2$. On $A' = \{a_{y,1}, a_{1,y} : 2 \le y \le m\}$ ($|A'| = 2(m-1)$), each step $\tau_s = b_{p,q} \ne b_{p',q'} = \tau_{s+1}$ flips $a_{\max(p,p'),1}$ if $p \ne p'$, and flips $a_{1,\max(q,q')}$ if $p = p'$ and $q \ne q'$. Summing flips over $A'$ gives $2(m-1)k \ge m^2 - 1$, so $k \ge (m+1)/2$.
+\section{Pairwise distinctness of the classes $C_t$}
+
+For a parameter $s > 1$, define the four open intervals $L := (-\infty, -1)$, $R := (-1, 1)$, $M := (1, s)$, and $Y := (s, \infty)$. A function $r \colon V \to \mathbb{R}$ is a \emph{strict $(-1, 1, s)$-representation} of $G = (V, E)$ if for all distinct $u, v \in V$, we have $r(u) + r(v) \in R \cup Y$ when $uv \in E$, and $r(u) + r(v) \in L \cup M$ when $uv \notin E$.
+
+\begin{lemma}[Strict perturbation]\label{lem:strict}
+For every finite graph $G = (V, E)$ and every $s > 1$, $G \in C_s$ if and only if $G$ admits a strict $(-1, 1, s)$-representation.
+\end{lemma}
+
+\begin{proof}
+Since $R \subseteq [-1, 1)$, $Y \subseteq [s, \infty)$, and $(L \cup M) \cap ([-1, 1) \cup [s, \infty)) = \emptyset$, every strict $(-1, 1, s)$-representation is a $(-1, 1, s)$-representation. Conversely, let $r$ be a $(-1, 1, s)$-representation of $G$, set $\Sigma := \{r(u) + r(v) : u, v \in V,\, u \neq v\}$, and define
+\[
+\Delta := \{1\} \cup \{\theta - \sigma : \theta \in \{-1, 1, s\},\, \sigma \in \Sigma,\, \sigma < \theta\}.
+\]
+Since $V$ is finite, $\Delta$ is a finite non-empty set of positive real numbers, so $\delta := \min \Delta > 0$. Define $r'(v) := r(v) + \delta/4$. For distinct $u, v \in V$, put $\sigma := r(u) + r(v) \in \Sigma$ and $\sigma' := r'(u) + r'(v) = \sigma + \delta/2$, so $\sigma < \sigma' < \sigma + \delta$:
+\begin{itemize}[leftmargin=1.5em]
+\item if $\sigma \in [-1, 1)$, then $1 - \sigma \in \Delta$ gives $1 - \sigma \ge \delta$, so $-1 \le \sigma < \sigma' < \sigma + \delta \le 1$, hence $\sigma' \in R$;
+\item if $\sigma \in [s, \infty)$, then $\sigma' > \sigma \ge s$, hence $\sigma' \in Y$;
+\item if $\sigma \in (-\infty, -1)$, then $-1 - \sigma \in \Delta$ gives $-1 - \sigma \ge \delta$, so $\sigma' < \sigma + \delta \le -1$, hence $\sigma' \in L$;
+\item if $\sigma \in [1, s)$, then $s - \sigma \in \Delta$ gives $s - \sigma \ge \delta$, so $1 \le \sigma < \sigma' < \sigma + \delta \le s$, hence $\sigma' \in M$.
+\end{itemize}
+Thus $r'$ is a strict $(-1, 1, s)$-representation of $G$.
 \end{proof}
 
+In any strict $(-1, 1, s)$-representation ($s > 1$) with pair sum $w = r(u) + r(v)$ ($u \neq v$), the interval definitions immediately give six implications:
+\begin{equation}\label{eq:bands}
+\begin{aligned}
+w \in R \cup Y &\implies w > -1, &\qquad w \in L \cup M &\implies w < s,\\
+w \in R \cup Y \text{ and } w \le s &\implies w < 1, &\qquad w \in L \cup M \text{ and } w \le 1 &\implies w < -1,\\
+w \in R \cup Y \text{ and } w \ge 1 &\implies w > s, &\qquad w \in L \cup M \text{ and } w \ge -1 &\implies w > 1.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Complement involution]\label{lem:compl}
+Define $\tau(s) := \frac{s + 3}{s - 1} = 1 + \frac{4}{s - 1}$ for $s > 1$. Then $\tau$ maps $(1, \infty)$ onto $(1, \infty)$, is strictly decreasing, satisfies $\tau(\tau(s)) = s$ and $\tau(3) = 3$, and for every finite graph $G$ and every $s > 1$,
+\[
+G \in C_s \iff \ol{G} \in C_{\tau(s)}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $s > 1$, $\frac{4}{s-1} > 0$ gives $\tau(s) > 1$; for $1 < s < s'$, $\frac{4}{s'-1} < \frac{4}{s-1}$ gives $\tau(s') < \tau(s)$; $\tau(3) = \frac{6}{2} = 3$; and $\tau(\tau(s)) = 1 + \frac{4}{(1 + 4/(s-1)) - 1} = 1 + (s - 1) = s$ (which also shows surjectivity onto $(1, \infty)$).
+
+Suppose $G \in C_s$, and pick a strict $(-1, 1, s)$-representation $r$ of $G$ by Lemma~\ref{lem:strict}. Set $r'(v) := \frac{s + 1 - 4r(v)}{2(s - 1)}$. For distinct $u, v \in V$, putting $w := r(u) + r(v)$ gives $w' := r'(u) + r'(v) = \frac{s + 1 - 2w}{s - 1}$. Because $s - 1 > 0$:
+\begin{itemize}[leftmargin=1.5em]
+\item $w < -1 \iff s + 1 - 2w > s + 3 \iff w' > \tau(s)$;
+\item $1 < w < s \iff -(s - 1) < s + 1 - 2w < s - 1 \iff -1 < w' < 1$;
+\item $-1 < w < 1 \iff s - 1 < s + 1 - 2w < s + 3 \iff 1 < w' < \tau(s)$;
+\item $w > s \iff s + 1 - 2w < -(s - 1) \iff w' < -1$.
+\end{itemize}
+Therefore $uv \in E(\ol{G})$ ($w \in L \cup M$) implies $w' \in (-1, 1) \cup (\tau(s), \infty)$, and $uv \notin E(\ol{G})$ ($w \in R \cup Y$) implies $w' \in (-\infty, -1) \cup (1, \tau(s))$. By Lemma~\ref{lem:strict}, $\ol{G} \in C_{\tau(s)}$. Applying the forward implication to $\ol{G}$ at $\tau(s) > 1$ and using $\ol{\ol{G}} = G$ and $\tau(\tau(s)) = s$ yields the converse.
+\end{proof}
+
+\begin{lemma}[Cutoff of $3K_2$ and $\ol{3K_2}$]\label{lem:3k2}
+Let $3K_2$ denote the $6$-vertex graph consisting of three disjoint edges. For every $s > 1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $3K_2 \in C_s \iff s > 3$;
+\item $\ol{3K_2} \in C_s \iff 1 < s < 3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let the three edges of $3K_2$ be $u_0v_0, u_1v_1, u_2v_2$.
+
+For $s > 3$, set $d := \frac{s + 3}{6}$, so $d > 1$ and $3d = \frac{s + 3}{2} < s$ (as in~\cite[Lemma~1]{Puleo20}). Assign
+\[
+(r(u_0), r(v_0), r(u_1), r(v_1), r(u_2), r(v_2)) := (0, 0, -d, d, -2d, 2d).
+\]
+Each edge $u_i v_i$ has sum $0 \in [-1, 1)$. Among the twelve cross non-edges, the six pairs $u_0u_1, v_0u_1, v_1u_2$ (sum $-d$), $u_0u_2, v_0u_2$ (sum $-2d$), and $u_1u_2$ (sum $-3d$) all lie in $(-\infty, -d] \subseteq (-\infty, -1)$, while the six pairs $u_0v_1, v_0v_1, u_1v_2$ (sum $d$), $u_0v_2, v_0v_2$ (sum $2d$), and $v_1v_2$ (sum $3d$) all lie in $[d, 3d] \subseteq (1, s) \subseteq [1, s)$. Hence $3K_2 \in C_s$.
+
+Conversely, suppose $3K_2 \in C_s$ ($s > 1$), and let $r$ be a strict $(-1, 1, s)$-representation of $3K_2$ by Lemma~\ref{lem:strict}. Swap the two vertices inside each edge if needed so that $A_i := r(u_i) \le r(v_i) =: B_i$, and permute the three edges so that $B_0 \le B_1 \le B_2$. By~\eqref{eq:bands}:
+\begin{itemize}[leftmargin=1.5em]
+\item for each $i \in \{0, 1, 2\}$, $u_i v_i \in E(3K_2)$ gives $2B_i \ge A_i + B_i > -1$, so $B_i > -\frac12$;
+\item for $i \neq j$, $v_i v_j \notin E(3K_2)$ has sum $B_i + B_j > -1$, so $B_i + B_j \in M = (1, s)$; in particular, $B_0 + B_1 > 1$ and $B_1 + B_2 < s$;
+\item since $A_1 \le B_1 \le B_2$, the edge $u_1 v_1$ satisfies $A_1 + B_1 \le B_1 + B_2 < s$, so $A_1 + B_1 < 1$ (and $A_1 + B_1 > -1$);
+\item since $B_0 \le B_1$, the non-edge $u_1 v_0$ satisfies $A_1 + B_0 \le A_1 + B_1 < 1$, so $A_1 + B_0 < -1$;
+\item since $B_1 \le B_2$, the non-edge $u_1 v_2$ satisfies $A_1 + B_2 \ge A_1 + B_1 > -1$, so $A_1 + B_2 > 1$.
+\end{itemize}
+Therefore
+\[
+s > B_1 + B_2 = (B_0 + B_1) - (A_1 + B_0) + (A_1 + B_2) > 1 - (-1) + 1 = 3,
+\]
+proving~(i). By Lemma~\ref{lem:compl} and~(i), $\ol{3K_2} \in C_s \iff 3K_2 \in C_{\tau(s)} \iff \frac{s + 3}{s - 1} > 3 \iff s + 3 > 3s - 3 \iff s < 3$, proving~(ii).
+\end{proof}
+
+\begin{lemma}[Open-band lattice scaling]\label{lem:lattice}
+Let $V$ be a finite set, let $Q \ge 2$ and $m_0 \ge 1$ be integers, and set $c := 1 + \frac{m_0}{Q}$. Given $Z \colon V \to \mathbb{Z}$, put $Y(v) := \frac12 + \frac{Z(v)}{Q}$ and let $G$ be the graph on $V$ with
+\[
+E(G) := \bigl\{uv : u \neq v \text{ and } Y(u) + Y(v) \in (-1, 1) \cup (c, \infty)\bigr\}.
+\]
+Then $G \in C_s$ for every real number $s \in \bigl(c,\, \frac{cQ + 1}{Q - 1}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Fix $s \in \bigl(c, \frac{cQ + 1}{Q - 1}\bigr)$ and set
+\[
+\mu_- := \max\Bigl(1,\, \frac{s}{c + 1/Q}\Bigr), \qquad \mu_+ := \min\Bigl(\frac{Q}{Q - 1},\, \frac{s}{c}\Bigr).
+\]
+Using $Q \ge 2$ and $0 < 1 < c < s$, all four cross-comparisons between $\mu_-$ and $\mu_+$ hold: $1 < \frac{Q}{Q - 1}$ since $Q - 1 < Q$; $1 < \frac{s}{c}$ since $c < s$; $\frac{s}{c + 1/Q} < \frac{s}{c}$ since $0 < c < c + 1/Q$; and $\frac{s}{c + 1/Q} < \frac{Q}{Q - 1}$ because $s(Q - 1) < cQ + 1 = Q(c + 1/Q)$. Thus $\mu_- < \mu_+$. Let $\mu := \frac12(\mu_- + \mu_+) \in (\mu_-, \mu_+)$, so $\mu > 1$, $\mu(Q - 1) < Q$, and $\mu c < s < \mu(c + 1/Q)$, and define $r(v) := \mu Y(v)$.
+
+For distinct $u, v \in V$, put $S := Y(u) + Y(v) = \frac{N}{Q}$, where $N := Q + Z(u) + Z(v) \in \mathbb{Z}$; note $r(u) + r(v) = \mu S$ and $c = \frac{Q + m_0}{Q}$ with $Q + m_0 \in \mathbb{Z}$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $uv \in E(G)$ with $-1 < S < 1$, then $-Q < N < Q$. Since $N \in \mathbb{Z}$, $-(Q - 1) \le N \le Q - 1$, so $|S| \le \frac{Q - 1}{Q}$ and $|\mu S| \le \frac{\mu(Q - 1)}{Q} < 1$, whence $\mu S \in (-1, 1) \subseteq [-1, 1)$.
+\item If $uv \in E(G)$ with $S > c$, then $N > Q + m_0$. Since $N \in \mathbb{Z}$, $N \ge Q + m_0 + 1$, so $S \ge c + \frac1Q$ and $\mu S \ge \mu(c + 1/Q) > s$, whence $\mu S \in [s, \infty)$.
+\item If $uv \notin E(G)$, then either $S \le -1$, giving $\mu S \le -\mu < -1$, or $1 \le S \le c$, giving $1 < \mu \le \mu S \le \mu c < s$ and hence $\mu S \in [1, s)$.
+\end{itemize}
+Therefore $r$ is a $(-1, 1, s)$-representation of $G$, so $G \in C_s$.
+\end{proof}
+
+\begin{lemma}[The $5 \times 4$ bipartite band-forcing lemma]\label{lem:force}
+Let $1 < s < 3$, and let $a_0, a_1, a_2, a_3, a_4, b_0, b_1, b_2, b_3 \in \mathbb{R}$ be such that the sums $S_{p,q} := a_p + b_q$ \textup{(}$0 \le p \le 4$, $0 \le q \le 3$\textup{)} satisfy $S_{p,q} \in R \cup Y = (-1, 1) \cup (s, \infty)$ whenever $P_{p,q} = 1$ and $S_{p,q} \in L \cup M = (-\infty, -1) \cup (1, s)$ whenever $P_{p,q} = 0$, where
+\[
+P := \begin{pmatrix}
+0 & 1 & 0 & 1 \\
+0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+1 & 1 & 1 & 0
+\end{pmatrix}.
+\]
+Then $S_{0,0} > 1$ and $S_{1,0} < -1$.
+\end{lemma}
+
+\begin{proof}
+Exchanging rows $0$ and $3$ and simultaneously exchanging columns $1$ and $2$ leaves $P$ invariant: row~$0$ $(0,1,0,1)$ and row~$3$ $(0,0,1,1)$ swap under transposition of columns $1$ and $2$, while rows~$1$ $(0,0,0,0)$, $2$ $(1,0,0,0)$, and~$4$ $(1,1,1,0)$ each have equal entries in columns~$1$ and~$2$. Thus if $b_1 \le b_2$ implies all three inequalities $S_{0,0} > 1$, $S_{3,0} > 1$, and $S_{1,0} < -1$, then when $b_2 \le b_1$ applying that implication to $(a_3, a_1, a_2, a_0, a_4;\, b_0, b_2, b_1, b_3)$ yields $a_0 + b_0 > 1$ and $a_1 + b_0 < -1$.
+
+Assume $b_1 \le b_2$. Throughout the three cases on $b_3$ below, we use~\eqref{eq:bands} without further comment.
+
+\emph{Case 1: $b_1 \le b_2 \le b_3$.} In row~$0$, $-1 < S_{0,1} \le S_{0,2} < s$ gives $S_{0,1} < 1$ and $S_{0,2} > 1$; then $S_{0,3} \ge S_{0,2} > 1$ ($P_{0,3} = 1$) gives $S_{0,3} > s$. Since $S_{2,3} < s < S_{0,3}$ and $S_{4,3} < s < S_{0,3}$, we obtain $a_2 < a_0$ and $a_4 < a_0$. From $a_2 < a_0$ we get $-1 < S_{2,0} < S_{0,0} < s$, so $S_{2,0} < 1$ and $S_{0,0} > 1$; from $a_4 < a_0$ we get $S_{4,2} < S_{0,2} < s$ ($P_{4,2} = 1$), so $S_{4,2} < 1$. Because $S_{0,1} < 1 < S_{0,0}$, we have $b_1 < b_0$, whence $S_{2,1} < S_{2,0} < 1$ ($P_{2,1} = 0$) gives $S_{2,1} < -1$. Comparing $S_{2,1} < -1 < S_{4,1}$ gives $a_2 < a_4$, so $S_{2,2} < S_{4,2} < 1$ ($P_{2,2} = 0$) gives $S_{2,2} < -1$. Next, $S_{2,3} = S_{2,0} + S_{0,3} - S_{0,0} > -1 + s - s = -1$ ($P_{2,3} = 0$) gives $S_{2,3} > 1$, so $b_3 - b_2 = S_{2,3} - S_{2,2} > 2$. On the other hand, $S_{2,2} < -1 < S_{2,0}$ gives $b_2 < b_0$, so $S_{3,2} < S_{3,0} < s$ ($P_{3,2} = 1$) gives $S_{3,2} < 1$, and $S_{3,1} \le S_{3,2} < 1$ ($P_{3,1} = 0$) gives $S_{3,1} < -1$. Then $S_{3,3} = S_{3,1} + S_{4,3} - S_{4,1} < -1 + s - (-1) = s$ ($P_{3,3} = 1$) gives $S_{3,3} < 1$, and since $S_{3,2} > -1$ we get $b_3 - b_2 = S_{3,3} - S_{3,2} < 2$, contradicting $b_3 - b_2 > 2$.
+
+\emph{Case 2: $b_1 \le b_3 \le b_2$.} From $b_3 \le b_2$ in row~$0$, $-1 < S_{0,3} \le S_{0,2} < s$ gives $S_{0,3} < 1$ and $S_{0,2} > 1$. From $b_1 \le b_3 \le b_2$ in row~$4$, $-1 < S_{4,1} \le S_{4,3} < s$ gives $S_{4,1} < 1$ and $S_{4,3} > 1$, so $S_{4,2} \ge S_{4,3} > 1$ ($P_{4,2} = 1$) gives $S_{4,2} > s$. Comparing $S_{1,2} < s < S_{4,2}$ and $S_{2,2} < s < S_{4,2}$ yields $a_1 < a_4$ and $a_2 < a_4$, so $S_{1,1} < S_{4,1} < 1$ and $S_{2,1} < S_{4,1} < 1$ ($P_{1,1} = P_{2,1} = 0$) give $S_{1,1} < -1$ and $S_{2,1} < -1$. Hence $S_{1,3} = S_{1,1} + S_{0,3} - S_{0,1} < -1 + 1 - (-1) = 1$ ($P_{1,3} = 0$), giving $S_{1,3} < -1$; and $S_{0,0} = S_{2,0} + S_{0,1} - S_{2,1} > -1 + (-1) - (-1) = -1$ ($P_{0,0} = 0$), giving $S_{0,0} > 1$. Since $S_{0,3} < 1 < S_{0,0}$, we have $b_3 < b_0$, so $-1 < S_{3,3} < S_{3,0} < s$ gives $S_{3,0} > 1$ and $S_{3,3} < 1$; with $b_1 \le b_3$, $S_{3,1} \le S_{3,3} < 1$ ($P_{3,1} = 0$) gives $S_{3,1} < -1$. Next, $S_{3,2} = S_{3,1} + S_{0,2} - S_{0,1} < -1 + s - (-1) = s$ ($P_{3,2} = 1$) gives $S_{3,2} < 1$. Since $S_{3,3} > -1$, we have $b_2 - b_3 = S_{3,2} - S_{3,3} < 2$, so $S_{1,2} = S_{1,3} + (b_2 - b_3) < -1 + 2 = 1$ ($P_{1,2} = 0$), giving $S_{1,2} < -1$. Using $s < 3$, we conclude $S_{1,0} = S_{1,2} + S_{0,0} - S_{0,2} < -1 + s - 1 = s - 2 < 1$ ($P_{1,0} = 0$), so $S_{1,0} < -1$.
+
+\emph{Case 3: $b_3 \le b_1 \le b_2$.} From $b_1 \le b_2$ in row~$0$, $-1 < S_{0,1} \le S_{0,2} < s$ gives $S_{0,1} < 1$ and $S_{0,2} > 1$. From $b_3 \le b_1 \le b_2$ in row~$3$, $-1 < S_{3,3} \le S_{3,1} < s$ gives $S_{3,3} < 1$ and $S_{3,1} > 1$, so $S_{3,2} \ge S_{3,1} > 1$ ($P_{3,2} = 1$) gives $S_{3,2} > s$. Comparing $S_{1,2} < s < S_{3,2}$ and $S_{2,2} < s < S_{3,2}$ yields $a_1 < a_3$ and $a_2 < a_3$, so $S_{1,3} < S_{3,3} < 1$ and $S_{2,3} < S_{3,3} < 1$ ($P_{1,3} = P_{2,3} = 0$) give $S_{1,3} < -1$ and $S_{2,3} < -1$. Also $S_{1,1} = S_{1,3} + S_{0,1} - S_{0,3} < -1 + 1 - (-1) = 1$ ($P_{1,1} = 0$), giving $S_{1,1} < -1$. Because $S_{2,3} < -1 < S_{2,0}$, we have $b_3 < b_0$, so $S_{0,0} > S_{0,3} > -1$ ($P_{0,0} = 0$) and $S_{3,0} > S_{3,3} > -1$ ($P_{3,0} = 0$) give $S_{0,0} > 1$ and $S_{3,0} > 1$. Using $s < 3$, we conclude $S_{1,0} = S_{1,1} + S_{3,0} - S_{3,1} < -1 + s - 1 = s - 2 < 1$ ($P_{1,0} = 0$), so $S_{1,0} < -1$.
+\end{proof}
+
+\begin{proposition}[Reflection-walk separation graph $H_{k,Q}$]\label{prop:hkq}
+Let $Q \ge 4$ and $1 \le k \le Q - 2$ be integers, and set $m := k + Q$ and $c := 1 + \frac{2k}{Q} \in (1, 3)$. There exists a finite graph $H_{k,Q}$ on $9m$ vertices such that $H_{k,Q} \in C_s$ for every $s \in \bigl(c, \frac{cQ + 1}{Q - 1}\bigr)$ and $H_{k,Q} \notin C_s$ for every $s \in (1, c]$.
+\end{proposition}
+
+\begin{proof}
+Define integer walk coordinates $z_0, \dots, z_{m-1} \in \mathbb{Z}$ by
+\[
+z_j := \begin{cases}
+-2Qj, & 0 \le j < k,\\
+-2Qk + 2k(j - k), & k \le j < m.
+\end{cases}
+\]
+We verify the cyclic step differences for $z_{(j+1)\bmod m}$:
+\begin{itemize}[leftmargin=1.5em]
+\item For $0 \le j < k - 1$, $z_{j+1} = -2Q(j + 1) = z_j - 2Q$; at $j = k - 1$, $(j + 1) \bmod m = k$ (since $Q \ge 4$) and $z_k = -2Qk = z_{k-1} - 2Q$. Thus $z_{(j+1)\bmod m} = z_j - 2Q$ for all $0 \le j < k$.
+\item For $k \le j < m - 1$, $z_{j+1} = -2Qk + 2k(j + 1 - k) = z_j + 2k$; at $j = m - 1 = k + Q - 1$, $(j + 1) \bmod m = 0$ and $z_{m-1} + 2k = -2Qk + 2k(Q - 1) + 2k = 0 = z_0$. Thus $z_{(j+1)\bmod m} = z_j + 2k$ for all $k \le j < m$.
+\end{itemize}
+Let $V_{k,Q}$ consist of $9m$ distinct vertices $\{u_j, \alpha_{j,0}, \alpha_{j,1}, \alpha_{j,2}, \alpha_{j,3}, \beta_{j,0}, \beta_{j,1}, \beta_{j,2}, \beta_{j,3} : 0 \le j < m\}$, define $Z \colon V_{k,Q} \to \mathbb{Z}$ by $Z(u_j) := z_j$,
+\begin{align*}
+\bigl(Z(\alpha_{j,0}), Z(\alpha_{j,1}), Z(\alpha_{j,2}), Z(\alpha_{j,3})\bigr) &:= \bigl(z_j - 2Q,\, z_j - 2Q + 1,\, z_j + 2k - 1,\, z_j + 2Q - 1\bigr),\\
+\bigl(Z(\beta_{j,0}), Z(\beta_{j,1}), Z(\beta_{j,2}), Z(\beta_{j,3})\bigr) &:= \bigl(-z_j,\, -z_j - 1,\, -z_j - 2Q,\, -z_j - 2Q + 1\bigr),
+\end{align*}
+and let $H_{k,Q}$ be the graph of Lemma~\ref{lem:lattice} on $V_{k,Q}$ with $Y(v) = \frac12 + \frac{Z(v)}{Q}$ and $c = 1 + \frac{2k}{Q}$ ($m_0 = 2k \ge 2$). By Lemma~\ref{lem:lattice}, $H_{k,Q} \in C_s$ for every $s \in \bigl(c, \frac{cQ + 1}{Q - 1}\bigr)$. Moreover, for distinct $x, y \in V_{k,Q}$, since $Y(x) + Y(y) = 1 + \frac{Z(x) + Z(y)}{Q}$, we have $-1 < Y(x) + Y(y) < 1 \iff -2Q < Z(x) + Z(y) < 0$ and $Y(x) + Y(y) > c \iff Z(x) + Z(y) > 2k$, so
+\begin{equation}\label{eq:zadj}
+xy \in E(H_{k,Q}) \iff Z(x) + Z(y) \in (-2Q, 0) \cup (2k, \infty) \qquad (x \neq y).
+\end{equation}
+
+Now suppose $H_{k,Q} \in C_s$ for some $s \in (1, 3)$, and choose a strict $(-1, 1, s)$-representation $r$ of $H_{k,Q}$ by Lemma~\ref{lem:strict}. For each $0 \le j < m$, define $(x_0, x_1, x_2, x_3, x_4)$ and $(y_0, y_1, y_2, y_3)$ in $V_{k,Q}$ by $x_0 := u_j$, $x_1 := u_{(j+1)\bmod m}$ if $j < k$ and $x_1 := \alpha_{j,0}$ if $j \ge k$, $(x_2, x_3, x_4) := (\alpha_{j,1}, \alpha_{j,2}, \alpha_{j,3})$, and $(y_0, y_1, y_2, y_3) := (\beta_{j,0}, \beta_{j,1}, \beta_{j,2}, \beta_{j,3})$, writing $v_j := y_0 = \beta_{j,0}$. Every $x_p$ lies in $\{u_i, \alpha_{i,\ell}\}$ and every $y_q$ lies in $\{\beta_{i,\ell}\}$, so $x_p \neq y_q$ for all $p, q$. Since $Z(x_1) = z_j - 2Q$ for both $j < k$ and $j \ge k$, the term $z_j$ cancels in every cross sum $Z(x_p) + Z(y_q)$, giving
+\[
+\bigl(Z(x_p) + Z(y_q)\bigr)_{\substack{0 \le p \le 4\\ 0 \le q \le 3}} =
+\begin{pmatrix}
+0 & -1 & -2Q & -2Q + 1 \\
+-2Q & -2Q - 1 & -4Q & -4Q + 1 \\
+-2Q + 1 & -2Q & -4Q + 1 & -4Q + 2 \\
+2k - 1 & 2k - 2 & 2k - 2Q - 1 & 2k - 2Q \\
+2Q - 1 & 2Q - 2 & -1 & 0
+\end{pmatrix}.
+\]
+Because $Q \ge 4$ and $1 \le k \le Q - 2$ (so $2 \le 2k \le 2Q - 4$), checking each row against~\eqref{eq:zadj} gives:
+\begin{itemize}[leftmargin=1.5em]
+\item row~$0$: $0 \in [0, 2k]$ ($0$), $-1 \in (-2Q, 0)$ ($1$), $-2Q \le -2Q$ ($0$), $-2Q + 1 \in (-2Q, 0)$ ($1$), pattern $(0, 1, 0, 1)$;
+\item row~$1$: all four entries are at most $-2Q$ (since $-4Q + 1 < -2Q$), pattern $(0, 0, 0, 0)$;
+\item row~$2$: $-2Q + 1 \in (-2Q, 0)$ ($1$), while $-2Q, -4Q + 1, -4Q + 2 \le -2Q$ (as $2Q \ge 8$), pattern $(1, 0, 0, 0)$;
+\item row~$3$: $0 \le 2k - 2 < 2k - 1 \le 2k$ ($0, 0$), while $-2Q < 2k - 2Q - 1 < 2k - 2Q \le -4 < 0$ ($1, 1$), pattern $(0, 0, 1, 1)$;
+\item row~$4$: $2Q - 1 > 2Q - 2 \ge 2k + 2 > 2k$ ($1, 1$), $-1 \in (-2Q, 0)$ ($1$), and $0 \in [0, 2k]$ ($0$), pattern $(1, 1, 1, 0)$.
+\end{itemize}
+This matches the matrix $P$ of Lemma~\ref{lem:force}. Applying Lemma~\ref{lem:force} to $a_p = r(x_p)$ and $b_q = r(y_q)$ gives $r(u_j) + r(v_j) > 1$ for all $0 \le j < m$, and $r(v_j) + r(u_{(j+1)\bmod m}) = r(x_1) + r(y_0) < -1$ for all $0 \le j < k$. For $k \le j < m$, $v_j = \beta_{j,0} \neq u_{(j+1)\bmod m}$ has $Z(v_j) + Z(u_{(j+1)\bmod m}) = -z_j + (z_j + 2k) = 2k$, so $v_j u_{(j+1)\bmod m} \notin E(H_{k,Q})$ by~\eqref{eq:zadj} and hence $r(v_j) + r(u_{(j+1)\bmod m}) < s$ by~\eqref{eq:bands}. Subtracting yields
+\[
+r(u_j) - r(u_{(j+1)\bmod m}) = \bigl(r(u_j) + r(v_j)\bigr) - \bigl(r(v_j) + r(u_{(j+1)\bmod m})\bigr) >
+\begin{cases}
+1 - (-1) = 2, & 0 \le j < k,\\
+1 - s, & k \le j < m.
+\end{cases}
+\]
+Summing over $j = 0, \dots, m - 1$ telescopes around the cycle to $0$:
+\[
+0 = \sum_{j=0}^{m-1} \bigl(r(u_j) - r(u_{(j+1)\bmod m})\bigr) > 2k + Q(1 - s),
+\]
+whence $s > 1 + \frac{2k}{Q} = c$. Since $c < 3$, every $s \in (1, c]$ satisfies $s \in (1, 3)$ and hence $H_{k,Q} \notin C_s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ct}]
+Let $1 < t < t'$. We consider four exhaustive cases:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{$1 < t < t' < 3$.} Put $\delta := \min(t' - t,\, t - 1,\, 3 - t') > 0$, choose an integer $Q > \max(3, 6/\delta)$ (so $Q \ge 4$, $(t' - t)Q > 6$, $(t - 1)Q > 6$, and $(3 - t')Q > 6$), and set $y := \frac{(t' - 1)Q}{2}$ and $k := \lceil y \rceil - 1$. Because $y > \frac{(t - 1)Q}{2} > 3$, we have $\lceil y \rceil \ge 4$ and $k \ge 3 \ge 1$. Because $y - 1 \le k < y$ and $2y = (t' - 1)Q < 2Q - 6$, we have $2k < 2Q - 6$, so $k \le Q - 4 \le Q - 2$. With $c := 1 + \frac{2k}{Q}$:
+\[
+cQ = Q + 2k \ge Q + 2(y - 1) = t'Q - 2 > tQ + 4 > tQ \implies c > t,
+\]
+$cQ = Q + 2k < Q + 2y = t'Q \implies c < t'$, and $cQ + 1 \ge t'Q - 1 > t'Q - t' = t'(Q - 1) \implies t' < \frac{cQ + 1}{Q - 1}$. By Proposition~\ref{prop:hkq}, $H_{k,Q} \in C_{t'} \setminus C_t$, so $C_t \neq C_{t'}$.
+\item \emph{$1 < t < 3 \le t'$.} By Lemma~\ref{lem:3k2}(ii), $\ol{3K_2} \in C_t \setminus C_{t'}$.
+\item \emph{$3 = t < t'$.} By Lemma~\ref{lem:3k2}(i), $3K_2 \in C_{t'} \setminus C_3$.
+\item \emph{$3 < t < t'$.} By Lemma~\ref{lem:compl}, $1 < \tau(t') < \tau(t) < 3$. Case~1 gives a finite graph $G \in C_{\tau(t)} \setminus C_{\tau(t')}$, and Lemma~\ref{lem:compl} gives $\ol{G} \in C_t \setminus C_{t'}$.
+\end{enumerate}
+Thus $C_t \neq C_{t'}$ whenever $1 < t < t'$. By symmetry of inequality, $t \mapsto C_t$ is injective on $(1, \infty)$, resolving Open Question~3 negatively. Up to isomorphism there are $\aleph_0$ finite graphs, hence at most $2^{\aleph_0}$ isomorphism-closed graph classes; together with the injection $(1, \infty) \hookrightarrow \{C_t : t > 1\}$ and $|(1, \infty)| = 2^{\aleph_0}$, the Cantor--Bernstein theorem gives $|\{C_t : t > 1\}| = 2^{\aleph_0}$, resolving Open Question~2 affirmatively.
+\end{proof}
+
+\section{Unboundedness of $\Theta(G)$ when $t(\ol{G}) = 2$}
+
+\begin{lemma}[Flip bound]\label{lem:flip}
+Let $G = (V, E)$ admit a $(\theta_1, \dots, \theta_k)$-representation $r$, let $B \subseteq V$ be non-empty of size $N := |B|$, and list $B$ as $\tau_1, \dots, \tau_N$ with $r(\tau_1) \le r(\tau_2) \le \cdots \le r(\tau_N)$. Then for every $a \in V \setminus B$,
+\[
+\operatorname{flips}(a) := \bigl|\{s \in [N - 1] : \ind_{a\tau_s \in E} \neq \ind_{a\tau_{s+1} \in E}\}\bigr| \le k.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $s \in [N]$, set $c_s := |\{i \in [k] : \theta_i \le r(a) + r(\tau_s)\}| \in \{0, 1, \dots, k\}$. For $1 \le s < N$, since $r(\tau_s) \le r(\tau_{s+1})$, every $i \in [k]$ with $\theta_i \le r(a) + r(\tau_s)$ also satisfies $\theta_i \le r(a) + r(\tau_{s+1})$, so $c_s \le c_{s+1}$. Because $a \notin B$, we have $a \neq \tau_s$ for all $s \in [N]$, so $a\tau_s \in E \iff c_s$ is odd. Whenever $\ind_{a\tau_s \in E} \neq \ind_{a\tau_{s+1} \in E}$, the integers $c_s$ and $c_{s+1}$ have opposite parity and hence are distinct, so $c_{s+1} - c_s \ge 1$; otherwise $c_{s+1} - c_s \ge 0$. Summing over $s \in [N - 1]$ telescopes to
+\[
+\operatorname{flips}(a) \le \sum_{s=1}^{N-1} (c_{s+1} - c_s) = c_N - c_1 \le k. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oq4}]
+Let $G_m = (A \cup B, E(G_m))$ be as in the statement of Theorem~\ref{thm:oq4}.
+
+\emph{Step 1: $t(\ol{G_m}) = 2$ for $m \ge 2$.} Define two $1$-threshold graphs $S_1, S_2$ on $V(G_m) = A \cup B$ with threshold $\theta_1 = 1$:
+\begin{itemize}[leftmargin=1.5em]
+\item For $S_1$, set $r_1(a_{i,j}) := i$ and $r_1(b_{p,q}) := -p$. Distinct vertices in $A$ have sum $i + i' \ge 2 \ge 1$ (so $A$ is a clique in $S_1$), distinct vertices in $B$ have sum $-p - p' \le -2 < 1$ (so $B$ is independent in $S_1$), and cross pairs have $r_1(a_{i,j}) + r_1(b_{p,q}) = i - p \ge 1 \iff p < i$.
+\item For $S_2$, set $r_2(a_{i,j}) := j - m - 1$ and $r_2(b_{p,q}) := m + 1 - q$. Distinct vertices in $A$ have sum $(j - m - 1) + (j' - m - 1) \le -2 < 1$ (independent), distinct vertices in $B$ have sum $(m + 1 - q) + (m + 1 - q') \ge 2 \ge 1$ (a clique), and cross pairs have $r_2(a_{i,j}) + r_2(b_{p,q}) = j - q \ge 1 \iff q < j$.
+\end{itemize}
+In $S_1 \cup S_2$, both $A$ and $B$ are cliques, and a cross pair $a_{i,j}b_{p,q}$ is an edge if and only if $p < i$ or $q < j$, i.e., $a_{i,j}b_{p,q} \notin E(G_m)$. Thus $\ol{G_m} = S_1 \cup S_2$, giving $t(\ol{G_m}) \le 2$. (Equivalently, $G_m = T_1 \cap T_2$ where $T_1 = \ol{S_1}$ and $T_2 = \ol{S_2}$ are the $1$-threshold graphs at $\theta_1 = 0$ with ranks $w_1(a_{i,j}) = -i, w_1(b_{p,q}) = p$ and $w_2(a_{i,j}) = m + 1 - j, w_2(b_{p,q}) = q - m - 1$.)
+
+Now assume $m \ge 2$ and consider $u_1 = a_{1,2}$, $u_2 = b_{2,1}$, $v_1 = a_{2,1}$, $v_2 = b_{1,2}$. In $\ol{G_m}$, both $u_1u_2$ ($1 < 2$ in the second coordinate) and $v_1v_2$ ($1 < 2$ in the other coordinate) are edges, while $u_1v_2$ ($1 \ge 1, 2 \ge 2$) and $v_1u_2$ ($2 \ge 2, 1 \ge 1$) are non-edges. Since $u_1u_2 \in E(\ol{G_m})$, we have $E(\ol{G_m}) \neq \emptyset$ and $t(\ol{G_m}) \neq 0$. If $t(\ol{G_m}) = 1$, then $\ol{G_m}$ is $1$-threshold with some threshold $\theta_1$ and ranks $r$, forcing
+\[
+2\theta_1 \le \bigl(r(u_1) + r(u_2)\bigr) + \bigl(r(v_1) + r(v_2)\bigr) = \bigl(r(u_1) + r(v_2)\bigr) + \bigl(r(v_1) + r(u_2)\bigr) < 2\theta_1,
+\]
+a contradiction. Therefore $t(\ol{G_m}) = 2$.
+
+\emph{Step 2: Lower bound $\Theta(G_m) \ge (m + 1)/2$.} For $m = 1$, $G_1$ has the single edge $a_{1,1}b_{1,1}$, so $G_1$ is not $0$-threshold and $\Theta(G_1) \ge 1 = (1 + 1)/2$. Now let $m \ge 2$, and let $r$ be any $(\theta_1, \dots, \theta_k)$-representation of $G_m$. Order $B$ as $\tau_1, \dots, \tau_{m^2}$ with $r(\tau_1) \le \cdots \le r(\tau_{m^2})$, and define
+\[
+A' := \{a_{y,1} : 2 \le y \le m\} \cup \{a_{1,y} : 2 \le y \le m\} \subseteq A.
+\]
+The two sets in this union are disjoint (since $y \ge 2 > 1$), so $|A'| = 2(m - 1)$. For each $2 \le y \le m$ and $b_{p,q} \in B$, we have $a_{y,1}b_{p,q} \in E(G_m) \iff p \ge y$ (as $q \ge 1$) and $a_{1,y}b_{p,q} \in E(G_m) \iff q \ge y$ (as $p \ge 1$). For each $s \in [m^2 - 1]$, write $\tau_s = b_{p,q}$ and $\tau_{s+1} = b_{p',q'}$. Since $\tau_s \neq \tau_{s+1}$:
+\begin{itemize}[leftmargin=1.5em]
+\item if $p \neq p'$, put $y := \max(p, p') \in \{2, \dots, m\}$; then $\min(p, p') < y = \max(p, p')$, so $\ind_{a_{y,1}\tau_s \in E(G_m)} \neq \ind_{a_{y,1}\tau_{s+1} \in E(G_m)}$;
+\item if $p = p'$, then $q \neq q'$; putting $y := \max(q, q') \in \{2, \dots, m\}$ gives $\min(q, q') < y = \max(q, q')$, so $\ind_{a_{1,y}\tau_s \in E(G_m)} \neq \ind_{a_{1,y}\tau_{s+1} \in E(G_m)}$.
+\end{itemize}
+Thus every step $s \in [m^2 - 1]$ contributes at least one flip to $A'$. Summing Lemma~\ref{lem:flip} over $a \in A'$ yields
+\[
+m^2 - 1 \le \sum_{s=1}^{m^2-1} \sum_{a \in A'} \ind_{\{\ind_{a\tau_s \in E(G_m)} \neq \ind_{a\tau_{s+1} \in E(G_m)}\}} = \sum_{a \in A'} \operatorname{flips}(a) \le |A'| \cdot k = 2(m - 1)k,
+\]
+whence $k \ge \frac{m^2 - 1}{2(m - 1)} = \frac{m + 1}{2}$, and so $\Theta(G_m) \ge (m + 1)/2$.
+
+\emph{Step 3: Upper bound $\Theta(G_m) \le 2m$.} For $m \ge 1$, set $M := 2m$ and $C := 20m^2$, assign vertex ranks $r(b_{p,q}) := Mp + q$ and $r(a_{i,j}) := C - Mi - j$ for $i, j, p, q \in [m]$, and define $2m$ thresholds by
+\[
+\theta_{2d + 1} := C + Md, \qquad \theta_{2d + 2} := C + Md + m \qquad (d = 0, 1, \dots, m - 1).
+\]
+Since $m \ge 1$ and $M = 2m > m$, we have $\theta_{2d+1} < \theta_{2d+2} < C + M(d + 1) = \theta_{2(d+1)+1}$, so $\theta_1 < \theta_2 < \cdots < \theta_{2m}$, with $\theta_1 = 20m^2$ and $\theta_{2m} = C + M(m - 1) + m = 22m^2 - m$. We verify all three types of vertex pairs:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Cross pairs $a_{i,j}b_{p,q}$.} Write $\sigma := r(a_{i,j}) + r(b_{p,q}) = C + Md + e$, where $d := p - i$ and $e := q - j$ satisfy $-(m - 1) \le d, e \le m - 1$.
+  \begin{itemize}[leftmargin=1.5em]
+  \item If $d < 0$, then $d \le -1$ and $e \le m - 1$, so $\sigma \le C - 2m + (m - 1) = C - m - 1 < \theta_1$; hence $|\{\ell \in [2m] : \theta_\ell \le \sigma\}| = 0$ (even).
+  \item If $0 \le d \le m - 1$: for every $0 \le d' < d$, $\theta_{2d'+1} < \theta_{2d'+2} = C + Md' + m \le C + M(d - 1) + m = C + Md - m < C + Md - (m - 1) \le \sigma$; for $d' = d$, $\theta_{2d+1} = C + Md \le \sigma \iff e \ge 0$, while $\theta_{2d+2} = C + Md + m > C + Md + (m - 1) \ge \sigma$; and for every $d < d' \le m - 1$, $\theta_{2d'+2} > \theta_{2d'+1} \ge C + M(d + 1) = C + Md + 2m > \sigma$. Hence $|\{\ell \in [2m] : \theta_\ell \le \sigma\}| = 2d + \ind_{e \ge 0}$, which is odd if and only if $e \ge 0$.
+  \end{itemize}
+  Thus $|\{\ell \in [2m] : \theta_\ell \le \sigma\}|$ is odd if and only if $d \ge 0$ and $e \ge 0$, i.e., $p \ge i$ and $q \ge j$.
+\item \emph{Pairs inside $A$.} For distinct $a_{i,j}, a_{i',j'} \in A$, we have $r(a_{i,j}) + r(a_{i',j'}) \ge 2(C - Mm - m) = 36m^2 - 2m > 22m^2 - m = \theta_{2m}$ (since $14m^2 > m$), so all $2m$ thresholds are at most the sum ($2m$ is even).
+\item \emph{Pairs inside $B$.} For distinct $b_{p,q}, b_{p',q'} \in B$, we have $r(b_{p,q}) + r(b_{p',q'}) \le 2(Mm + m) = 4m^2 + 2m < 20m^2 = \theta_1$ (since $16m^2 > 2m$), so $0$ thresholds are at most the sum ($0$ is even).
+\end{enumerate}
+Hence $G_m$ is $2m$-threshold and $\Theta(G_m) \le 2m$. Because $t(\ol{G_m}) = 2$ for $m \ge 2$ and $\Theta(G_m) \ge (m + 1)/2 \to \infty$ as $m \to \infty$, $\Theta(G)$ is unbounded on $\{G : t(\ol{G}) = 2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:oq5}]
+We show more generally that $\Theta(\ol{H}) \le \Theta(H) + 1$ for every finite graph $H = (V, E)$~\cite[Theorem~2.3]{JS20}. Let $k := \Theta(H)$, let $r \colon V \to \mathbb{R}$ be a $(\theta_1, \dots, \theta_k)$-representation of $H$, and define
+\[
+\theta_0 := \min\bigl(\{0\} \cup \{\theta_i - 1 : i \in [k]\} \cup \{r(u) + r(v) - 1 : u, v \in V,\, u \neq v\}\bigr).
+\]
+Then $\theta_0 < \theta_1 < \cdots < \theta_k$ is a strictly increasing sequence of $k + 1$ thresholds, and for all distinct $u, v \in V$ we have $\theta_0 \le r(u) + r(v) - 1 < r(u) + r(v)$. Consequently,
+\[
+\bigl|\{i \in \{0, 1, \dots, k\} : \theta_i \le r(u) + r(v)\}\bigr| = 1 + \bigl|\{i \in [k] : \theta_i \le r(u) + r(v)\}\bigr|,
+\]
+which is odd if and only if $|\{i \in [k] : \theta_i \le r(u) + r(v)\}|$ is even, i.e., $uv \in E(\ol{H})$. Thus $\ol{H}$ is $(k + 1)$-threshold, so $\Theta(\ol{H}) \le \Theta(H) + 1$. Applying this to $H = H_m := \ol{G_m}$ ($m \ge 2$), where $\ol{H_m} = G_m$, gives $t(H_m) = t(\ol{G_m}) = 2$ and $\Theta(H_m) \ge \Theta(G_m) - 1 \ge (m - 1)/2$.
+\end{proof}
+
+\nocite{LeanRepo}
 \section*{Verification and Acknowledgments}
-AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. A complete Lean~4 formalization of the resolutions of Open Questions~2, 3, and~4 (verified without \texttt{sorry} or non-standard axioms) is available at~\cite{LeanRepo}.
 
 \begin{thebibliography}{9}
 
-\bibitem{Puleo20}
-G.~J.~Puleo, \emph{Some results on multithreshold graphs}, Graphs Combin.\ \textbf{36}(3) (2020), 913--919; \path{doi:10.1007/s00373-020-02168-7}, \path{arXiv:1905.00099}.
+\bibitem{CL84}
+M.~B.~Cozzens and R.~Leibowitz,
+\emph{Threshold dimension of graphs},
+SIAM J.\ Algebraic Discrete Methods \textbf{5}(4) (1984), 579--595 (\texttt{doi:10.1137/0605047}).
+
+\bibitem{JS20}
+R.~E.~Jamison and A.~P.~Sprague,
+\emph{Multithreshold graphs},
+J.\ Graph Theory \textbf{94}(4) (2020), 518--530 (\texttt{doi:10.1002/jgt.22546}).
 
 \bibitem{LeanRepo}
-Companion Lean~4 formalization, \url{https://github.com/linhle123/puleo-multithreshold-graphs}.
+L.~V.~H.~Le,
+\emph{Lean 4 formalization of the resolutions of Open Questions~2, 3, and~4 of Puleo (2020) on multithreshold graphs},
+\url{https://github.com/linh-math-proofs/puleo-multithreshold-graphs}.
+
+\bibitem{Puleo20}
+G.~J.~Puleo,
+\emph{Some results on multithreshold graphs},
+Graphs Combin.\ \textbf{36}(3) (2020), 913--919 (\texttt{doi:10.1007/s00373-020-02168-7}; \texttt{arXiv:1905.00099}).
 
 \end{thebibliography}
 
