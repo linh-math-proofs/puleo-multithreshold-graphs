@@ -1,37 +1,92 @@
-# On Three Open Questions of Puleo on Multithreshold Graphs
+# Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24638182.svg)](https://doi.org/10.5281/zenodo.24638182)
+**Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24638182](https://doi.org/10.5281/zenodo.24638182)  
+**Source Problem:** [arXiv:1905.00099](https://arxiv.org/abs/1905.00099)  
+**Read:** [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-**Author:** Linh V. H. Le · [Read the paper (PDF)](NOTE.pdf)  
-**Typeset Note (PDF):** [`NOTE.pdf`](NOTE.pdf) ([`NOTE.tex`](NOTE.tex))  
-**Palomar Challenge Statements (Mathlib-only):** [`Challenge.lean`](Challenge.lean) ([`comparator.json`](comparator.json), [`formalization.yaml`](formalization.yaml))  
-**Lean 4 Proofs:** [`Solution.lean`](Solution.lean), [`PuleoMultithreshold/ClassesCt.lean`](PuleoMultithreshold/ClassesCt.lean), & [`PuleoMultithreshold/BoundednessOQ4.lean`](PuleoMultithreshold/BoundednessOQ4.lean) (`leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`)
+Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from Section 4 of Gregory J. Puleo, "Some results on multithreshold graphs", Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite simple (-1, 1, t)-threshold graphs, we prove that C_t ≠ C_{t'} for all distinct real numbers t, t' > 1 (answering Open Question 3 negatively) and hence that there are uncountably many distinct classes C_t (answering Open Question 2 affirmatively). For Open Question 4, letting G_m be the 2m²-vertex bipartite dominance graph on [m]² ⊔ [m]², we prove that the Cozzens–Leibowitz threshold dimension satisfies t(G_mᶜ) = 2 while the multithreshold number Θ(G_m) grows without bound as m → ∞ (answering Open Question 4 negatively). Two accompanying calibration theorems verify that the infima defining Θ(G) and t(H) are attained on every finite simple graph on Fin n.
 
-## Overview
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- **Size.** 6 Lean modules (2,322 lines total), including the 136-line standalone specification [`Challenge.lean`](Challenge.lean).
 
-This repository contains self-contained mathematical proofs ([`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex)) and machine-checked Lean 4 formalizations resolving **Open Questions 2, 3, and 4** from Section 4 of Gregory J. Puleo, *"Some results on multithreshold graphs"*, *Graphs and Combinatorics* **36**(3) (2020), 913–919 (`doi:10.1007/s00373-020-02168-7`, `arXiv:1905.00099`):
+## What is proved
 
-1. **Open Question 3 (Negative) & Open Question 2 (Affirmative):** Let $C_t$ ($t > 1$) denote the class of finite simple $(-1, 1, t)$-threshold graphs. For all $1 < t < t'$, we prove $C_t \neq C_{t'}$ (`PuleoMultithreshold.classCt_ne_of_ne`, `PuleoMultithreshold.puleo_open_question_3_false`). Consequently there are $2^{\aleph_0}$ distinct classes $C_t$ (`PuleoMultithreshold.puleo_open_question_2_true`).
-2. **Open Question 4 (Negative):** Let $G_m$ ($m \ge 2$) be the $2m^2$-vertex bipartite dominance graph on $[m]^2 \sqcup [m]^2$ with cross-edges $a_{i,j} b_{p,q} \iff (p \ge i \land q \ge j)$. Then $G_m = T_1 \cap T_2$ is the intersection of two threshold graphs with $t(\overline{G_m}) = 2$, while $(m+1)/2 \le \Theta(G_m) \le 2m$. Thus $\Theta(G)$ is unbounded on $\{G : t(\overline{G}) = 2\}$ (`PuleoMultithreshold.puleo_open_question_4_false`), and by complementation $\Theta(H)$ is also unbounded on $\{H : t(H) = 2\}$.
-3. **Definition Calibration:** Every finite simple graph on `Fin n` achieves its `Nat.sInf` threshold number and threshold dimension (`PuleoMultithreshold.thresholdNumber_spec`, `PuleoMultithreshold.thresholdDim_spec`), ensuring neither invariant ever evaluates `sInf` on the empty set.
+The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (136 lines, SHA-256 `c879e2ec67093492…`), which imports only Mathlib and contains the definitions, sanity anchors, and target theorem statement(s). What a human reviewer must check is only `Challenge.lean` and the Mathlib definitions it uses; Lean's kernel checks everything else.
 
-## Reproducing the Note & Lean 4 Verification
+| declaration | role | module |
+|---|---|---|
+| `PuleoMultithreshold.thresholdNumber_spec` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
+| `PuleoMultithreshold.thresholdDim_spec` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
+| `PuleoMultithreshold.classCt_ne_of_ne` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
+| `PuleoMultithreshold.puleo_open_question_3_false` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
+| `PuleoMultithreshold.puleo_open_question_2_true` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
+| `PuleoMultithreshold.puleo_open_question_4_false` | main verified theorem | [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) |
 
-Requires [`tectonic`](https://tectonic-typesetting.github.io/) for the PDF note and [`elan`](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0`) for Lean:
+**Scope:** Complete, sorry-free Lean 4 proofs over Mathlib alone (axioms propext, Classical.choice, and Quot.sound) of all six statements in Challenge.lean: well-definedness of thresholdNumber and thresholdDim on finite simple graphs, pairwise distinctness C_t ≠ C_{t'} for all distinct t, t' > 1, negative resolution of Open Question 3, affirmative resolution of Open Question 2, and negative resolution of Open Question 4. Open Question 1 of Puleo (2020) is not addressed.
+
+See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
+
+## Verification status
+
+| check | result |
+|---|---|
+| Lean kernel & Comparator | Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | `files=6 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Frozen specification digests | `Challenge.lean` `c879e2ec67093492…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
+
+## How to verify
 
 ```bash
-tectonic NOTE.tex
-lake exe cache get
+git clone https://github.com/linh-math-proofs/puleo-multithreshold-graphs
+cd puleo-multithreshold-graphs
+lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
-lake env leanchecker
 ```
 
-All Lean source files use the Lean 4 module system, compile with zero `sorry`s outside the deliberate statement placeholders of [`Challenge.lean`](Challenge.lean), and depend only on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+## Repository layout
 
-## Verification and Acknowledgments
+| path | what |
+|---|---|
+| [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
+| [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
+| [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
+| [`PuleoMultithreshold/BoundednessOQ4.lean`](PuleoMultithreshold/BoundednessOQ4.lean), [`PuleoMultithreshold/ClassesCt.lean`](PuleoMultithreshold/ClassesCt.lean), [`PuleoMultithreshold/Statement.lean`](PuleoMultithreshold/Statement.lean), [`PuleoMultithreshold.lean`](PuleoMultithreshold.lean) | Supporting Lean 4 proof modules |
+| [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
+| [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
+| [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
+| [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
 
-AI tools alongside formal and computational checks were used in working out and verifying the results in this repository, mechanically checked against [`Challenge.lean`](Challenge.lean) using Lean's kernel, `leanchecker`, and `leanprover/comparator` + `NanoDa`.
+## Trust base
+
+You trust:
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
+- [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
+
+All proof modules are compiled from source and checked by Lean's kernel.
+
+## Notes
+
+- **AI assistance.** The proof search, computational verification, Lean formalization, and exposition were developed with extensive assistance from AI language models. AI systems are not authors; the author takes full responsibility for the released work.
 
 ## License
 
-Apache License 2.0 (see [`LICENSE`](LICENSE)).
+This repository is licensed under the Apache License, Version 2.0 (SPDX: `Apache-2.0`); see [`LICENSE`](LICENSE).
+
+## Citation
+
+Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@misc{le_2026_puleo_multithreshold_graphs,
+  author       = {Linh V. H. Le},
+  title        = {Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24638182},
+  url          = {https://doi.org/10.5281/zenodo.24638182}
+}
+```

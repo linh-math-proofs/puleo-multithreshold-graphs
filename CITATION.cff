@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from Section 4 of Gregory J. Puleo, \"Some results on multithreshold graphs\", Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite simple (-1, 1, t)-threshold graphs, we prove that C_t ≠ C_t' for all distinct real numbers t, t' > 1 (answering Open Question 3 negatively) and hence that there are uncountably many distinct classes C_t (answering Open Question 2 affirmatively). For Open Question 4, letting G_m be the 2m²-vertex bipartite dominance graph on [m]² ⊔ [m]², we prove that the Cozzens–Leibowitz threshold dimension satisfies t(G_mᶜ) = 2 while the multithreshold number Θ(G_m) grows without bound as m → ∞ (answering Open Question 4 negatively). Two accompanying calibration theorems verify that the infima defining Θ(G) and t(H) are attained on every finite simple graph on Fin n."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/puleo-multithreshold-graphs"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.24638182"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24638182"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "Some results on multithreshold graphs"
+    identifiers:
+      - type: other
+        value: "arXiv:1905.00099"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/1905.00099"
