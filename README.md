@@ -7,7 +7,7 @@
 
 Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from Section 4 of Gregory J. Puleo, "Some results on multithreshold graphs", Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite simple (-1, 1, t)-threshold graphs, we prove that C_t ≠ C_{t'} for all distinct real numbers t, t' > 1 (answering Open Question 3 negatively) and hence that there are uncountably many distinct classes C_t (answering Open Question 2 affirmatively). For Open Question 4, letting G_m be the 2m²-vertex bipartite dominance graph on [m]² ⊔ [m]², we prove that the Cozzens–Leibowitz threshold dimension satisfies t(G_mᶜ) = 2 while the multithreshold number Θ(G_m) grows without bound as m → ∞ (answering Open Question 4 negatively). Two accompanying calibration theorems verify that the infima defining Θ(G) and t(H) are attained on every finite simple graph on Fin n.
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 6 Lean modules (2,322 lines total), including the 136-line standalone specification [`Challenge.lean`](Challenge.lean).
 
@@ -32,18 +32,24 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=6 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=6 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `c879e2ec67093492…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 
 ```bash
 git clone https://github.com/linh-math-proofs/puleo-multithreshold-graphs
 cd puleo-multithreshold-graphs
 lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
+lake env lean --stdin <<< $'import Solution\n#print axioms PuleoMultithreshold.thresholdNumber_spec\n#print axioms PuleoMultithreshold.thresholdDim_spec\n#print axioms PuleoMultithreshold.classCt_ne_of_ne\n#print axioms PuleoMultithreshold.puleo_open_question_3_false\n#print axioms PuleoMultithreshold.puleo_open_question_2_true\n#print axioms PuleoMultithreshold.puleo_open_question_4_false'
+lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 ```
 
 ## Repository layout

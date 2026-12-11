@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -23,6 +24,10 @@ keywords:
 references:
   - type: article
     title: "Some results on multithreshold graphs"
+    authors:
+      - given-names: "Gregory J."
+        family-names: "Puleo"
+    year: 2019
     identifiers:
       - type: other
         value: "arXiv:1905.00099"
